@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import app_config.AppPaths;
@@ -33,8 +34,9 @@ public class TableRow implements Checkable {
 	private static final Logger LOGGER = LogManager.getLogger(TableRow.class);
 
 	public enum RowStatus {
-		OK, MANDATORY_MISSING, CONDITIONAL_MISSING, ERROR
+		OK, MANDATORY_MISSING, CONDITIONAL_MISSING, ERROR , SPECIAL_CHARACTER
 	};
+	
 
 	private HashMap<String, TableCell> values;
 	private TableSchema schema;
@@ -548,7 +550,7 @@ public class TableRow implements Checkable {
 			status = RowStatus.MANDATORY_MISSING;
 		else if (!areMandatoryFilled())
 			status = RowStatus.CONDITIONAL_MISSING;
-
+		
 		return status;
 	}
 
@@ -663,6 +665,7 @@ public class TableRow implements Checkable {
 
 		return notFilled;
 	}
+
 
 	/**
 	 * Check if equal

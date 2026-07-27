@@ -1,5 +1,9 @@
 package table_skeleton;
 
+import java.util.regex.Pattern;
+
+import javax.swing.text.html.HTMLDocument.HTMLReader.SpecialAction;
+
 import xml_catalog_reader.Selection;
 
 /**
@@ -9,6 +13,11 @@ import xml_catalog_reader.Selection;
  *
  */
 public class TableCell {
+	
+	// $
+	private static final Pattern SPECIAL_CHAR_PATTERN =
+        Pattern.compile("[^\\p{L}\\p{N} _.,/-]");
+//        Pattern.compile("[^\\p{L}\\p{N} _().,&\\-<>=/$]");
 	
 	private boolean changed;
 	
@@ -88,6 +97,9 @@ public class TableCell {
 	 */
 	public boolean isEmpty() {
 		return (code == null || code.isEmpty()) && (label == null || label.isEmpty());
+	}
+	public boolean hasSpecialCharacters() {
+		return (label != null && SPECIAL_CHAR_PATTERN.matcher(label).find());
 	}
 	
 	@Override
