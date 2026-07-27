@@ -23,7 +23,7 @@ public class DatasetComparisonDao {
 	 * @param comp
 	 */
 	public void add(DatasetComparison comp) {
-		LOGGER.info(comp.getRowId()+", "+comp.getVersion()+", "+comp.getXmlRecord()+", "+comp.getAmType()+", "+comp.getIsNullified());
+		LOGGER.debug(comp.getRowId()+", "+comp.getVersion()+", "+comp.getXmlRecord()+", "+comp.getAmType()+", "+comp.getIsNullified());
 		
 		String query = "insert into APP.DATASET_COMPARISON (ROW_ID, VERSION, XML_RECORD, AM_TYPE, IS_NULLIFIED) values (?,?,?,?,?)";
 

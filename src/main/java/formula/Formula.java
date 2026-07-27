@@ -98,6 +98,7 @@ public class Formula {
 			return "";
 		
 		String value = formula;
+		LOGGER.debug("SOLVING FORMULA = {}", value);
 
 		// solve special characters
 		value = solveKeywords(value);
@@ -120,13 +121,15 @@ public class Formula {
 		print(value, "FUNCTIONS");
 
 		this.solvedFormula = value.trim();
+
+		LOGGER.debug("SOLVED FORMULA = {}", this.solvedFormula);
 		
 		return solvedFormula;
 	}
 
 	private void print(String value, String header) {
 		if (column.getId().equals("sampId") && fieldHeader.equals("labelFormula"))
-			LOGGER.info("Solving formula=" + value + " Solving formulas=" + header);
+			LOGGER.debug("Solving formula=" + value + " Solving formulas=" + header);
 	}
 
 	/**

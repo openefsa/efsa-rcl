@@ -139,7 +139,7 @@ public class TableRow implements Checkable {
 			e.printStackTrace();
 		}
 
-		LOGGER.info("Database id: " + id);
+		LOGGER.debug("Database id: " + id);
 		return id;
 	}
 
